@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Phase</title>
+  <link rel="stylesheet" href="phase-editor.css" />
+</head>
+<body>
+  <div class="editor">
+    <div class="field">
+      <label for="title-input">Title</label>
+      <input type="text" id="title-input" placeholder="e.g. Set requirements" />
+    </div>
+
+    <div class="field duration-field">
+      <label for="duration-input">Duration</label>
+      <div class="duration-row">
+        <input type="number" id="duration-input" min="1" value="10" />
+        <span class="unit">minutes</span>
+      </div>
+    </div>
+
+    <div class="field notes-field">
+      <label>Notes &amp; checklist</label>
+      <p class="hint">Text notes are reminders. Checklist items can be checked off live during your session.</p>
+      <div id="notes-list" class="notes-list"></div>
+      <div class="notes-add-row">
+        <button id="add-text" class="secondary small">＋ Text note</button>
+        <button id="add-checkbox" class="secondary small">＋ Checklist item</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <button id="cancel-btn" class="ghost">Cancel</button>
+      <button id="save-btn" class="primary">Save phase</button>
+    </div>
+  </div>
+
+  <script type="module" src="phase-editor.js"></script>
+</body>
+</html>

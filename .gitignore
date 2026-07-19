@@ -1,0 +1,13 @@
+/node_modulesa# dependencies
+node_modules/
+
+# TypeScript build output
+dist/
+
+# Electron packaged apps
+release/
+out/
+
+# environment
+.env
+.DS_Store

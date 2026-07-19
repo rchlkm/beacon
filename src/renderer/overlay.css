@@ -1,0 +1,136 @@
+:root {
+  --accent: #f2a53d;
+  --text: #eceef2;
+  --muted: #b7bac2;
+  --track: rgba(255, 255, 255, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
+
+.panel {
+  width: 100%;
+  background: rgba(28, 29, 32, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px 16px;
+  color: var(--text);
+  -webkit-app-region: drag;
+}
+
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.phase-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.dismiss {
+  -webkit-app-region: no-drag;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.dismiss:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bar {
+  display: flex;
+  gap: 3px;
+  height: 6px;
+  margin-bottom: 12px;
+}
+
+.segment {
+  background: var(--track);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.6s linear;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+  max-height: 110px;
+  overflow-y: auto;
+  -webkit-app-region: no-drag;
+}
+
+.note-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.note-bullet {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.note-checkbox {
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.note-label {
+  flex: 1;
+}
+
+.note-label.checked {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+/* Default alert style: visual + gentle pulse — a soft beacon-light flash */
+.panel.pulse {
+  animation: beaconPulse 900ms ease-out;
+}
+
+@keyframes beaconPulse {
+  0%   { transform: scale(1);     box-shadow: 0 0 0 0 rgba(242, 165, 61, 0); }
+  30%  { transform: scale(1.025); box-shadow: 0 0 0 8px rgba(242, 165, 61, 0.28); }
+  100% { transform: scale(1);     box-shadow: 0 0 0 0 rgba(242, 165, 61, 0); }
+}
+
+/* Alternate alert style: visual only, no motion */
+.panel.flash {
+  animation: quietFlash 700ms ease-out;
+}
+
+@keyframes quietFlash {
+  0%   { border-color: rgba(242, 165, 61, 0.9); }
+  100% { border-color: rgba(255, 255, 255, 0.08); }
+}
